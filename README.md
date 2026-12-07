@@ -1,205 +1,568 @@
+
 <div align="center">
 
-<img src="./assets/banner.svg" width="100%" alt="AirInk"/>
+<img src="./assets/banner.svg" width="100%" alt="AirInk — Draw beyond the screen"/>
 
 <br/>
 
-![Computer Vision](https://img.shields.io/badge/COMPUTER_VISION-192e2a?style=for-the-badge)
-![Open Source](https://img.shields.io/badge/OPEN_SOURCE-efb786?style=for-the-badge&logoColor=black)
-![Gesture Tracking](https://img.shields.io/badge/GESTURE_TRACKING-668c7e?style=for-the-badge)
+<img src="https://img.shields.io/badge/Python-3.12-192e2a?style=for-the-badge&logo=python&logoColor=efb786"/>
+<img src="https://img.shields.io/badge/OpenCV-Vision-668c7e?style=for-the-badge&logo=opencv&logoColor=white"/>
+<img src="https://img.shields.io/badge/MediaPipe-Tracking-192e2a?style=for-the-badge&logo=google&logoColor=efb786"/>
+<img src="https://img.shields.io/badge/License-MIT-efb786?style=for-the-badge&logoColor=black"/>
 
-**Turn the air around you into an interactive canvas.**
+<br/>
 
-[Overview](#overview) · [Features](#features) · [Installation](#installation) · [Architecture](#architecture)
+<img src="https://img.shields.io/badge/RELEASE-v0.1.0-668c7e?style=flat-square"/>
+<img src="https://img.shields.io/badge/STATUS-EXPERIMENTAL-efb786?style=flat-square"/>
+<img src="https://img.shields.io/badge/PROCESSING-LOCAL-192e2a?style=flat-square"/>
+<img src="https://img.shields.io/badge/VALIDATED_ENV-macOS_ARM64-668c7e?style=flat-square"/>
+
+### Your hand is the pen. The air is your canvas.
+
+A real-time computer vision application that transforms hand movements into digital ink using an ordinary webcam.
+
+No touchscreen. No stylus. No paid API.
+
+[Overview](#overview) · [Capabilities](#capabilities) · [Quick Start](#quick-start) · [Controls](#controls) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
 </div>
 
 ---
 
-# AirInk
+## Overview
 
-**Turn a webcam and a display into an air-writing canvas.**
+AirInk is an experimental human-computer interaction project exploring how computer vision can replace conventional drawing input devices.
 
-AirInk follows your index fingertip and draws smooth strokes on a black desktop
-canvas. Point or use a pencil grip to write, lift your hand to move, and hold an
-open palm to clear. It is designed for drawing on a laptop or a connected projector.
+Using a standard webcam, AirInk detects hand landmarks, interprets writing gestures, and translates fingertip movement into smooth digital strokes on a desktop canvas.
 
-This repository is named `realtime-vision-engine`; the application and Python
-package retain the original **AirInk** name. Status: experimental **0.1.0**.
+Write in the air, lift your hand to reposition, or hold an open palm to erase the canvas.
 
-## What it does
+The application is designed for laptop displays, external monitors and projectors, with experimental wireless casting support.
 
-- Tracks one hand with MediaPipe and maps the index fingertip to the canvas.
-- Smooths motion with a One Euro Filter and debounces writing gestures.
-- Provides five ink colours, adjustable width, undo, and display switching.
-- Learns a personal writing grip from two short recordings of hand landmarks.
-- Brightens and denoises dark camera frames before tracking.
-- Uses Apple Vision on macOS to replace recognised handwriting with text; undo
-  restores the original strokes.
-- Offers optional Chromecast / Google TV canvas mirroring through DashCast.
+```text
+ PROJECT ID     : 001
+ PROJECT NAME   : AIRINK
+ CATEGORY       : Computer Vision / Human-Computer Interaction
+ RELEASE        : 0.1.0
+ PROCESSING     : Local
+ LICENSE        : MIT
+ DEVELOPER      : Adarsh Aryamaan
+```
 
-There is no body-pose estimation, object tracking, or sign-language translator
-in this source. No FPS or accuracy benchmark is claimed.
+---
 
-## Requirements
+## Capabilities
 
-The recovered environment uses **Python 3.12.8 on macOS arm64**. Direct dependency
-versions are pinned in `requirements.txt`. Windows and Linux have not been
-validated; handwriting cleanup currently requires macOS. You need a webcam and
-camera permission. A projector is optional.
+| Module | Description | Status |
+| :--- | :--- | :---: |
+| Hand tracking | MediaPipe-based single-hand landmark detection | Implemented |
+| Air writing | Real-time fingertip-to-canvas mapping | Implemented |
+| Motion smoothing | One Euro Filter for smoother digital strokes | Implemented |
+| Gesture recognition | Writing, lifting and palm-based clearing | Implemented |
+| Adaptive grip | Personal writing-grip classifier | Implemented |
+| Low-light processing | Camera frame enhancement and denoising | Implemented |
+| Handwriting recognition | Apple Vision-powered text cleanup | macOS |
+| Multi-display support | Canvas switching between connected displays | Implemented |
+| Wireless casting | Chromecast and Google TV via DashCast | Experimental |
+| Offline processing | No paid API or cloud inference required | Implemented |
 
-## Install and run
+### Gesture-based interaction
 
-From the repository folder:
+AirInk interprets natural hand movements instead of requiring traditional input hardware.
 
-```sh
+| Write | Reposition | Erase |
+| :---: | :---: | :---: |
+| Point or pencil grip | Open grip, two fingers or fist | Hold an open palm |
+| Draw digital strokes | Move without drawing | Clear after countdown |
+
+### Adaptive writing grip
+
+Rather than relying exclusively on predefined gestures, AirInk allows users to teach the application their preferred writing grip.
+
+```text
+Hand landmark recording
+          |
+          v
+   Feature extraction
+     (73 features)
+          |
+          v
+     Hidden layer
+      (24 units)
+          |
+          v
+   Binary classification
+     WRITE / LIFT
+```
+
+The teaching process records two hand shapes for approximately 15 seconds each.
+
+The displayed check score is calculated using held-back frames from the recording. It is not an independently validated recognition benchmark.
+
+---
+
+## Technology Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,opencv,qt,apple,git,github&theme=dark"/>
+
+</div>
+
+<br/>
+
+| Technology | Purpose |
+| :--- | :--- |
+| Python 3.12 | Application logic |
+| OpenCV | Camera capture and frame processing |
+| MediaPipe | Hand landmark detection |
+| Qt | Desktop interface and canvas rendering |
+| One Euro Filter | Adaptive motion smoothing |
+| Apple Vision | Local handwriting recognition on macOS |
+| DashCast | Experimental wireless canvas mirroring |
+| PyInstaller | Desktop application packaging |
+
+---
+
+## Quick Start
+
+### 01 / Prerequisites
+
+- Python 3.12
+- Webcam
+- Camera access permissions
+- Internet connection for initial dependency and model installation
+
+The recovered development environment uses Python 3.12.8 on macOS arm64.
+
+Windows and Linux compatibility have not been validated. Handwriting cleanup currently requires macOS.
+
+### 02 / Clone the repository
+
+```bash
+git clone https://github.com/adarsharyamaan15/AirInk.git
+cd AirInk
+```
+
+### 03 / Create the environment
+
+```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
+```
+
+### 04 / Install dependencies
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+### 05 / Download the tracking model
+
+```bash
 python scripts/download_model.py
+```
+
+The model downloader verifies the upstream file against a fixed SHA-256 checksum and refuses to replace an unexpected existing file.
+
+### 06 / Launch AirInk
+
+```bash
 python -m airink --windowed
 ```
 
-The first installation and model download require internet access. The model
-script verifies the file against a fixed SHA-256 checksum and refuses to replace
-an unexpected existing file. Model details and licenses are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+For the full-screen experience:
 
-For full screen, run `python -m airink`. Other options:
+```bash
+python -m airink
+```
 
-```sh
+> No API key, account, environment file or paid cloud service is required.
+
+<details>
+<summary><b>Additional launch options</b></summary>
+
+<br/>
+
+Enable the camera debugging interface:
+
+```bash
 python -m airink --windowed --debug
+```
+
+Select a specific camera and display:
+
+```bash
 python -m airink --camera 0 --screen 0
+```
+
+Run the tracking-model self-test:
+
+```bash
 python -m airink --selftest
 ```
 
-Camera and display indexes start at zero. Camera availability depends on your
-system permissions. On macOS, allow access under **System Settings → Privacy &
-Security → Camera**, then reopen the app. `--selftest` loads the tracking model
-and runs a blank-frame check; it does not validate real-hand tracking.
+Camera and display indexes start at zero.
 
-No API key, account, `.env` file, or paid cloud service is required. Tuning values
-are in `airink/config.py`.
+The self-test loads the model and performs a blank-frame check. It does not validate real-hand tracking.
+
+On macOS, camera permissions can be enabled under:
+
+System Settings → Privacy & Security → Camera
+
+Application tuning parameters are available in `airink/config.py`.
+
+</details>
+
+---
 
 ## Controls
 
-| Gesture / key | Action |
-| --- | --- |
-| Point, or hold a pencil grip | Write |
-| Open the grip, raise two fingers, or make a fist | Move without ink |
-| Hold an open palm | Clear after the countdown |
-| `F` / `Esc` | Toggle / leave full screen |
-| `M` | Move canvas to the next display |
-| `C` / `Z` | Clear / undo |
-| `1`–`5` / `[` `]` | Colour / pen thickness |
-| `T` / `Enter` | Toggle automatic handwriting cleanup / clean up now |
-| `G` / `Shift+G` | Teach / reset your grip |
-| `D` / `H` | Camera debug / help |
-| `K` / `Shift+C` | Controls and casting |
-| App menu → Quit | Quit |
+### Hand gestures
 
-Grip teaching records about 15 seconds for each of two shapes, with preparation
-prompts. The classifier uses 73 features, a 24-unit hidden layer, and a binary
-writing/lift output. Its displayed check score comes from held-back frames of
-your recording, not an independent recognition benchmark.
+| Input | Action |
+| :--- | :--- |
+| Point or pencil grip | Draw |
+| Open grip, two fingers or fist | Move without ink |
+| Hold open palm | Clear canvas after countdown |
 
-## Projectors and casting
+### Keyboard shortcuts
 
-With a cable-connected second display, AirInk selects an external display for
-the canvas and opens controls on the laptop. Use `M` or the display picker to move it.
+| Key | Action |
+| :---: | :--- |
+| `F` | Toggle full screen |
+| `Esc` | Leave full screen |
+| `M` | Switch display |
+| `C` | Clear canvas |
+| `Z` | Undo |
+| `1` – `5` | Select ink colour |
+| `[` / `]` | Adjust pen thickness |
+| `T` | Toggle automatic handwriting cleanup |
+| `Enter` | Recognise handwriting now |
+| `G` | Teach personal writing grip |
+| `Shift + G` | Reset learned grip |
+| `D` | Camera debugging |
+| `H` | Help |
+| `K` | Controls |
+| `Shift + C` | Casting |
 
-For Chromecast / Google TV, open controls, choose a discovered device, and select
-**Cast**. Devices must be reachable on the same network. Casting is experimental;
-a physical Chromecast/projector validation is still required. The configured
-capture timer targets 15 images per second, which is not a measured throughput guarantee.
+Use the application menu to quit.
 
-## Privacy and network behaviour
-
-Camera frames and handwriting recognition are processed locally. The application
-has no camera-video recording or cloud-upload feature. Teaching a grip saves
-`grip_model.npz` in Qt's per-user AirInk application-data directory; reset it with
-`Shift+G`. These personal model files are excluded from Git.
-
-Opening controls starts local Chromecast discovery. Casting starts an HTTP
-server bound to all network interfaces and shares **canvas images**, not webcam
-frames. The URL contains a random access key, but traffic is not encrypted;
-use a trusted private network and do not expose the port to the internet.
-DashCast/Chromecast may need internet access for receiver services.
-
-**Current limitation:** Stop casting stops new frames, but the server can still
-serve its last frame until AirInk quits. Quit the app to close the server and
-invalidate the session. Do not cast sensitive content.
+---
 
 ## Architecture
 
+AirInk separates camera acquisition, computer vision processing, gesture interpretation and canvas rendering.
+
 ```mermaid
-flowchart LR
-    Camera[OpenCV camera] --> Light[Low-light processing]
-    Light --> Hand[MediaPipe: one hand]
-    Hand --> Pipeline[Grip / gestures / mapping / smoothing]
-    Pipeline -->|Qt signals| Canvas[Qt canvas and stroke history]
-    Canvas --> Display[Laptop or cabled projector]
-    Canvas -->|Optional| OCR[Apple Vision on macOS]
-    OCR --> Canvas
-    Canvas -->|Optional HTTP canvas images| Cast[Chromecast / Google TV]
+flowchart TD
+    A["01 / Webcam Input"] --> B["02 / OpenCV Frame Processing"]
+    B --> C["03 / Low-Light Enhancement"]
+    C --> D["04 / MediaPipe Hand Landmarks"]
+    D --> E["05 / Gesture & Grip Classification"]
+    E --> F["06 / Coordinate Mapping"]
+    F --> G["07 / One Euro Filter"]
+    G --> H["08 / Qt Canvas Renderer"]
+
+    H --> I["Desktop / Projector"]
+    H --> J["Apple Vision OCR"]
+    J --> H
+    H --> K["HTTP Canvas Stream"]
+    K --> L["Chromecast / Google TV"]
+
+    classDef core fill:#192e2a,stroke:#668c7e,color:#f6dfb9
+    classDef process fill:#294c43,stroke:#9ed5c2,color:#ffffff
+    classDef output fill:#efb786,stroke:#a87952,color:#192e2a
+
+    class A,D,H core
+    class B,C,E,F,G,J,K process
+    class I,L output
 ```
 
-Camera reads and tracking run in a `QThread`. The UI paints strokes and receives
-fingertip events. OCR runs through Qt's thread pool. Grip training currently runs
-synchronously when the teaching sequence finishes.
+### Processing pipeline
+
+| Stage | Responsibility |
+| :--- | :--- |
+| Acquisition | Capture webcam frames |
+| Preprocessing | Improve visibility in low-light conditions |
+| Detection | Extract single-hand landmarks |
+| Classification | Determine writing or lifting state |
+| Mapping | Convert fingertip coordinates into canvas coordinates |
+| Filtering | Reduce motion jitter |
+| Rendering | Draw and maintain digital stroke history |
+| Recognition | Optionally convert handwriting into text |
+| Output | Display or wirelessly mirror the canvas |
+
+Camera acquisition and tracking run in a `QThread`, while the UI receives fingertip events and renders strokes.
+
+Handwriting recognition runs through Qt's thread pool. Personal grip training currently runs synchronously when the teaching sequence finishes.
+
+---
+
+## Project Structure
 
 ```text
-airink/                 Application, tracking, drawing, OCR and casting
-assets/models/          Local model destination (weights ignored by Git)
-scripts/download_model.py  Verified upstream model download
-tests/                  Logic tests and manual integration checks
-packaging/              Original PyInstaller build recipe
-requirements.txt        Pinned direct runtime dependencies
+AirInk/
+│
+├── airink/                 # Application source
+│                           # Tracking, gestures, rendering,
+│                           # handwriting and casting
+│
+├── assets/
+│   ├── banner.svg          # Project identity
+│   └── models/             # Local model destination
+│
+├── scripts/
+│   └── download_model.py   # Verified model download
+│
+├── tests/                  # Logic and integration checks
+├── packaging/              # PyInstaller build recipe
+│
+├── requirements.txt
+├── requirements-dev.txt
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── VERIFICATION.md
+└── THIRD_PARTY_NOTICES.md
 ```
 
-## Development and checks
+Model weights and personal grip recordings are excluded from Git.
 
-```sh
+---
+
+## Display & Projector Support
+
+AirInk is designed to work beyond a conventional laptop display.
+
+```text
+                     ┌─────────────────┐
+                     │  Laptop Webcam  │
+                     └────────┬────────┘
+                              │
+                     ┌────────▼────────┐
+                     │  AirInk Engine  │
+                     └────────┬────────┘
+                              │
+           ┌──────────────────┼──────────────────┐
+           │                  │                  │
+    ┌──────▼──────┐    ┌──────▼──────┐    ┌──────▼──────┐
+    │   Laptop    │    │  Projector  │    │ Chromecast  │
+    │   Display   │    │    HDMI     │    │    Wi-Fi    │
+    └─────────────┘    └─────────────┘    └─────────────┘
+```
+
+With a cable-connected external display, AirInk selects an external screen for the canvas and opens controls on the laptop.
+
+Use `M` or the display picker to move the canvas.
+
+For wireless casting, open controls, select a discovered Chromecast or Google TV device, and choose Cast.
+
+Devices must be reachable on the same network.
+
+Wireless casting remains experimental and requires physical-device validation. The configured capture timer targets 15 images per second, not a measured throughput guarantee.
+
+---
+
+## Privacy & Security
+
+AirInk is designed around local processing.
+
+- Camera frames are processed on the device.
+- Handwriting recognition is performed locally.
+- No cloud inference service is required.
+- No camera-video recording or cloud-upload feature is included.
+- Personal grip models remain in the user's application-data directory.
+
+<details>
+<summary><b>Network behaviour and casting security</b></summary>
+
+<br/>
+
+Opening controls starts local Chromecast discovery.
+
+Casting starts an HTTP server bound to all network interfaces. The server shares canvas images, not webcam frames.
+
+The casting URL includes a random access key, but traffic is not encrypted.
+
+Use casting only on trusted private networks. Do not expose the server port to the internet or cast sensitive content.
+
+Stopping casting stops new frames, but the server may continue serving its last frame until AirInk exits.
+
+Quit AirInk to close the server and invalidate the session.
+
+DashCast and Chromecast receiver services may require internet access.
+
+</details>
+
+<details>
+<summary><b>Personal grip model storage</b></summary>
+
+<br/>
+
+Teaching a personal writing grip creates `grip_model.npz` in Qt's per-user AirInk application-data directory.
+
+Use `Shift + G` to reset the learned grip.
+
+Personal model files are excluded from Git.
+
+</details>
+
+---
+
+## Development
+
+<details>
+<summary><b>Run automated tests and rendering checks</b></summary>
+
+<br/>
+
+```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest tests
-mkdir -p work/checks
-QT_QPA_PLATFORM=offscreen PYTHONPATH=. python tests/render_check.py work/checks
-QT_QPA_PLATFORM=offscreen PYTHONPATH=. python tests/tidy_check.py work/checks
 ```
 
-`tidy_check.py` requires macOS. `tests/smoke_run.py` opens the camera and app for a
-short manual check; `tests/cast_check.py` starts a local server and device discovery.
-`tests/grip_check.py` requires separately supplied hand photos. No personal photos
-or training recordings are included.
+Run offscreen rendering checks:
 
-The packaging recipe can be run after installing PyInstaller:
+```bash
+mkdir -p work/checks
 
-```sh
+QT_QPA_PLATFORM=offscreen PYTHONPATH=. \
+python tests/render_check.py work/checks
+
+QT_QPA_PLATFORM=offscreen PYTHONPATH=. \
+python tests/tidy_check.py work/checks
+```
+
+The handwriting cleanup check requires macOS.
+
+Additional integration checks:
+
+| Script | Purpose |
+| :--- | :--- |
+| `tests/smoke_run.py` | Manual camera and application check |
+| `tests/cast_check.py` | Local casting server and discovery |
+| `tests/grip_check.py` | Grip recognition using separately supplied hand photos |
+
+No personal training recordings or photographs are distributed.
+
+See [VERIFICATION.md](VERIFICATION.md) for completed checks and outstanding validation requirements.
+
+</details>
+
+<details>
+<summary><b>Build a desktop application</b></summary>
+
+<br/>
+
+```bash
 python -m pip install pyinstaller
 pyinstaller packaging/airink.spec --noconfirm
 ```
 
-This is a source release. No signed, notarized, or freshly verified app bundle is
-provided. See third-party notices before redistributing a binary.
+This repository is a source release.
 
-## Limitations and development history
+No signed, notarized or freshly verified application bundle is provided.
 
-Real-hand usability depends on lighting, distance, occlusion, and camera quality.
-Handwriting recognition can misread or replace drawings that resemble text; use
-`T` to disable it and `Z` to undo. Canvas export and persistence are not implemented.
+Review [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing a binary.
 
-The original project notes record the initial build and subsequent grip, low-light,
-OCR, and casting additions on **22 November 2026**. The recovered folder has no
-Git repository. These notes establish a recorded milestone, not the complete
-start date or elapsed development effort. Release preparation began on
-**7 December 2026**. No historical commits have been reconstructed or backdated.
+</details>
 
-See [VERIFICATION.md](VERIFICATION.md) for what was actually checked and what
-still needs hands-on validation. Contributions are welcome; read
-[CONTRIBUTING.md](CONTRIBUTING.md).
+---
 
-## License and credits
+## Roadmap
 
-AirInk source is offered under the [MIT license](LICENSE), copyright
-Adarsh Aryamaan. Third-party components retain their own licenses; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+### Current implementation
+
+- [x] Real-time hand landmark detection
+- [x] Gesture-based drawing
+- [x] Adaptive motion smoothing
+- [x] Multiple ink colours and pen widths
+- [x] Undo and canvas clearing
+- [x] Personal grip learning
+- [x] Low-light frame enhancement
+- [x] Local handwriting recognition on macOS
+- [x] External display support
+- [x] Experimental wireless casting
+
+### Potential future improvements
+
+- [ ] Canvas export to PNG and SVG
+- [ ] Persistent drawing sessions
+- [ ] Windows and Linux validation
+- [ ] Physical Chromecast validation
+- [ ] Improved casting session lifecycle
+- [ ] Independent tracking accuracy benchmarks
+- [ ] Latency and frame-rate benchmarks
+- [ ] Distributable desktop application releases
+
+These are proposed directions, not guaranteed release commitments.
+
+---
+
+## Known Limitations
+
+AirInk's tracking quality depends on lighting, camera quality, distance and hand occlusion.
+
+Handwriting recognition can misinterpret drawings that resemble text. Use `T` to disable automatic cleanup and `Z` to restore original strokes.
+
+Canvas export and persistence are not currently implemented.
+
+AirInk does not include body-pose estimation, general object tracking or sign-language translation.
+
+No independent FPS, latency or recognition accuracy benchmark is currently claimed.
+
+---
+
+## Development History
+
+| Date | Recorded milestone |
+| :--- | :--- |
+| 22 November 2026 | Initial build, grip learning, low-light processing, handwriting recognition and casting additions recorded |
+| 7 December 2026 | Open-source release preparation began |
+
+The original recovered project folder did not contain a Git repository.
+
+These dates represent documented milestones rather than a verified complete development duration. No historical commits have been reconstructed or backdated.
+
+---
+
+## Contributing
+
+AirInk is an experimental open-source project exploring computer vision and alternative human-computer interaction.
+
+Contributions, bug reports and technical suggestions are welcome.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
+
+[Report a bug](https://github.com/adarsharyamaan15/AirInk/issues/new) · [View issues](https://github.com/adarsharyamaan15/AirInk/issues)
+
+---
+
+## License
+
+Distributed under the [MIT License](LICENSE).
+
+Third-party components retain their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+
+---
+
+<div align="center">
+
+### PROJECT ARCHIVE / 001
+
+**AIRINK**
+
+An exploration of computer vision and natural human-computer interaction.
+
+Designed and developed by **Adarsh Aryamaan**
+
+<a href="https://github.com/adarsharyamaan15">
+<img src="https://img.shields.io/badge/ADARSH_ARYAMAAN-192e2a?style=for-the-badge&logo=github&logoColor=efb786"/>
+</a>
+
+<br/><br/>
+
+<sub>DRAW BEYOND THE SCREEN.</sub>
+
+</div>
