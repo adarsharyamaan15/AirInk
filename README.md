@@ -1,3 +1,21 @@
+<div align="center">
+
+<img src="./assets/banner.svg" width="100%" alt="AirInk"/>
+
+<br/>
+
+![Computer Vision](https://img.shields.io/badge/COMPUTER_VISION-192e2a?style=for-the-badge)
+![Open Source](https://img.shields.io/badge/OPEN_SOURCE-efb786?style=for-the-badge&logoColor=black)
+![Gesture Tracking](https://img.shields.io/badge/GESTURE_TRACKING-668c7e?style=for-the-badge)
+
+**Turn the air around you into an interactive canvas.**
+
+[Overview](#overview) · [Features](#features) · [Installation](#installation) · [Architecture](#architecture)
+
+</div>
+
+---
+
 # AirInk
 
 **Turn a webcam and a display into an air-writing canvas.**
