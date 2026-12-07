@@ -1,0 +1,24 @@
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+# Secrets and personal captures / learned grip data
+.env
+.env.*
+*.pem
+*.key
+*.npz
+*.mp4
+*.mov
+# Fetch the upstream model separately; do not redistribute it in this source repo.
+assets/models/*.task
+# Local verification output
+work/
